@@ -9,7 +9,7 @@ import { tools, categories, I } from "@/lib/tools";
 const font = Bricolage_Grotesque({ subsets: ["latin"], display: "swap" });
 
 export const metadata = {
-  title: { default: "ToolVerse - Free online PDF tools", template: "%s | ToolVerse" },
+  title: { default: "PageKit - Free online PDF tools", template: "%s | PageKit" },
   description: "Merge, split, rotate and edit PDF files online. Free, fast and private.",
 };
 
@@ -20,7 +20,7 @@ const groups = categories
   .filter((g) => g.list.length);
 
 const Logo = () => (
-  <Link href="/" className="logo"><span className="mark"><Icon d={I.doc} size={16} /></span>ToolVerse</Link>
+  <Link href="/" className="logo"><span className="mark"><Icon d={I.doc} size={16} /></span>PageKit</Link>
 );
 
 export default function RootLayout({ children }) {
@@ -69,7 +69,7 @@ export default function RootLayout({ children }) {
               </div>
             ))}
           </div>
-          <div className="copy">ToolVerse. All files stay on your device.</div>
+          <div className="copy">PageKit. All files stay on your device.</div>
         </footer>
       </body>
     </html>
