@@ -1,10 +1,9 @@
 import "./globals.css";
 import Link from "next/link";
 import { Bricolage_Grotesque } from "next/font/google";
-import Icon from "@/components/Icon";
 import SearchBar from "@/components/SearchBar";
 import ThemeToggle from "@/components/ThemeToggle";
-import { tools, categories, I } from "@/lib/tools";
+import { tools, categories } from "@/lib/tools";
 
 const font = Bricolage_Grotesque({ subsets: ["latin"], display: "swap" });
 
@@ -20,7 +19,11 @@ const groups = categories
   .filter((g) => g.list.length);
 
 const Logo = () => (
-  <Link href="/" className="logo"><span className="mark"><Icon d={I.doc} size={16} /></span>PageKit</Link>
+  <Link href="/" className="logo" aria-label="PageKit home">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/pagekit-logo.png" alt="" width={36} height={36} className="mark-img" />
+    <span className="wordmark">Page<b>Kit</b></span>
+  </Link>
 );
 
 export default function RootLayout({ children }) {
@@ -69,7 +72,11 @@ export default function RootLayout({ children }) {
               </div>
             ))}
           </div>
-          <div className="copy">PageKit. All files stay on your device.</div>
+          <div className="copy">
+            <span>&copy; {new Date().getFullYear()} PageKit. All rights reserved. All files stay on your device.</span>
+            <span className="dev">Designed &amp; Developed by <strong>Sandeep Singh</strong></span>
+            <span className="part">PageKit is a part of <strong>ToolVerse</strong></span>
+          </div>
         </footer>
       </body>
     </html>
