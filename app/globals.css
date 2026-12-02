@@ -116,3 +116,12 @@ footer { padding: 64px 24px 24px; }
 .theme { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); }
 .theme:hover { border-color: var(--violet); color: var(--violet-dark); }
 .theme svg { width: 18px; height: 18px; }
+
+/* ===== PageKit logo + footer credits ===== */
+.logo { gap: 10px; }
+.mark-img { width: 36px; height: 36px; display: block; flex-shrink: 0; object-fit: contain; }
+.wordmark { line-height: 1; }
+.wordmark b { font-weight: 800; background: linear-gradient(90deg, #14a0f5 0%, #3b5cf0 55%, #9b2cf2 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.copy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; }
+.copy strong { color: #fff; font-weight: 700; }
+@media (max-width: 640px) { .copy { flex-direction: column; align-items: flex-start; } }
