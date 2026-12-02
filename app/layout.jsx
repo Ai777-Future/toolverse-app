@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Bricolage_Grotesque } from "next/font/google";
 import Icon from "@/components/Icon";
 import SearchBar from "@/components/SearchBar";
+import ThemeToggle from "@/components/ThemeToggle";
 import { tools, categories, I } from "@/lib/tools";
 
 const font = Bricolage_Grotesque({ subsets: ["latin"], display: "swap" });
@@ -11,6 +12,8 @@ export const metadata = {
   title: { default: "ToolVerse - Free online PDF tools", template: "%s | ToolVerse" },
   description: "Merge, split, rotate and edit PDF files online. Free, fast and private.",
 };
+
+const themeScript = `try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 const groups = categories
   .map((c) => ({ c, list: tools.filter((t) => t.cat === c && t.ready) }))
@@ -22,7 +25,10 @@ const Logo = () => (
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={font.className} suppressHydrationWarning>
         <header className="bar">
           <div className="bar-in">
@@ -43,6 +49,7 @@ export default function RootLayout({ children }) {
                 </div>
               </div>
             </nav>
+            <ThemeToggle />
           </div>
         </header>
         <main>{children}</main>
