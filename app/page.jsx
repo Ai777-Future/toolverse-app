@@ -1,18 +1,46 @@
-import ToolGrid from "@/components/ToolGrid";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { tools } from "@/lib/tools";
+import ToolRunner from "@/components/ToolRunner";
 
-export default function Home() {
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return tools.filter((t) => t.ready).map((t) => ({ tool: t.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { tool } = await params;
+  const t = tools.find((x) => x.slug === tool);
+  return t ? { title: t.name, description: t.short } : {};
+}
+
+const backStyle = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 6,
+  marginBottom: 16,
+  padding: "8px 14px",
+  border: "1px solid rgba(127,127,127,.4)",
+  borderRadius: 999,
+  color: "inherit",
+  textDecoration: "none",
+  fontSize: 14,
+  fontWeight: 600,
+};
+
+export default async function ToolPage({ params }) {
+  const { tool } = await params;
+  const t = tools.find((x) => x.slug === tool && x.ready);
+  if (!t) notFound();
   return (
-    <>
-      <section className="hero">
-        <h1>Every tool you need to work with PDFs in one place</h1>
-        <p>Merge, split, rotate, number and watermark PDFs in a few clicks. Free to use, with no sign-up.</p>
-      </section>
-      <section className="tools"><ToolGrid /></section>
-      <section className="why">
-        <div><h3>Private by design</h3><p>Files are processed inside your browser. They are never uploaded to our servers.</p></div>
-        <div><h3>No account needed</h3><p>Open a tool, add your file and download the result. That is all.</p></div>
-        <div><h3>Works on any device</h3><p>Use ToolVerse on your phone, tablet or computer, with nothing to install.</p></div>
-      </section>
-    </>
+    <section className="toolpage">
+      <Link href="/" style={backStyle} aria-label="Back to all tools">
+        <span aria-hidden="true">&larr;</span> All tools
+      </Link>
+      <h1>{t.name}</h1>
+      <p className="lead">{t.short}</p>
+      <ToolRunner tool={t} />
+    </section>
   );
 }
